@@ -96,11 +96,10 @@
       color 0.15s ease;
   }
 
-  /* DADS のフォーカス表示：黒（ダークでは黄）の 4px アウトライン＋反対色のリング */
+  /* フォーカス表示：黒（ダークでは黄）の 4px アウトラインだけ。内側のリングは付けない */
   :focus-visible {
     outline: 4px solid var(--c-focus-outline);
     outline-offset: 2px;
-    box-shadow: 0 0 0 2px var(--c-focus-ring);
     border-radius: 4px;
   }
 

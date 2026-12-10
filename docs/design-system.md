@@ -55,7 +55,7 @@ DADS の角丸（4 / 6 / 8 / 12 / 16px）に合わせ、Tailwind の `rounded-sm
 
 ## アクセシビリティ
 
-- **フォーカス表示**：DADS と同じく、4px のアウトライン＋反対色のリングを `:focus-visible` に表示します。ライトでは黒の線＋黄色（#FFD43D）のリング、ダークでは黄色の線＋黒のリングです。
+- **フォーカス表示**：`:focus-visible` に 4px のアウトラインを、要素から 2px 離して表示します。ライトでは黒、ダークでは黄色（#FFD43D）です。ボタンの色と混ざって見分けにくくなるため、内側のリング（二重枠）は付けません。
 - **キーボード操作**：すべての操作を Tab・Space・Enter・Esc で行えます。先頭に「本文へスキップ」リンクがあります。画面を移ると見出しにフォーカスが移ります。
 - **ARIA**：ナビゲーションは `<nav aria-label>`、現在地は `aria-current`、メニューの開閉は `aria-expanded` / `aria-controls`、処理の進捗は `role="status"`、エラーは `role="alert"`、表には `<caption>`、全選択のチェックボックスは一部選択のとき `indeterminate` にします。
 - **色だけに頼らない**：未反映の変更は黄色の枠に加えて「未反映」バッジ、反映結果は色に加えてアイコンとラベル、ダッシュボードの棒グラフは件数と割合を文字でも示します。
@@ -94,7 +94,7 @@ DADS の「プリミティブカラー → セマンティックトークン」�
 | `--c-danger-subtle` / `--c-danger-text`                          | `danger-subtle` / `danger-fg`                    | 選択中の行、エラーの背景・文字                         |
 | `--c-success-text` / `--c-success-subtle`                        | `success-fg` / `success-subtle`                  | 成功                                                   |
 | `--c-warning-text` / `--c-warning-subtle` / `--c-warning-border` | `warning-fg` / `warning-subtle` / `warning-line` | 未反映の変更・注意                                     |
-| `--c-focus-outline` / `--c-focus-ring`                           | `focus-outline` / `focus-ring`                   | フォーカス表示                                         |
+| `--c-focus-outline` / `--c-focus-ring`                           | `focus-outline` / `focus-ring`                   | フォーカス表示 / テキスト選択の背景                    |
 
 ### 用意しているカラーセット
 

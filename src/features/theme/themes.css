@@ -28,7 +28,7 @@
  *   --c-danger / -hover / --c-on-danger / --c-danger-subtle / --c-danger-text   削除などの危険操作・エラー
  *   --c-success-text / --c-success-subtle   成功
  *   --c-warning-text / --c-warning-subtle / --c-warning-border   未反映の変更・注意
- *   --c-focus-outline / --c-focus-ring   フォーカスリング（DADS: 黒の 4px アウトライン＋黄色のリング）
+ *   --c-focus-outline / --c-focus-ring   フォーカスの 4px アウトライン / 選択範囲の背景色
  *   --c-backdrop / --c-shadow-dialog     モーダルの背面の暗さ、ダイアログの影
  */
 
