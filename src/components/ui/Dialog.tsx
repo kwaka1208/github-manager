@@ -15,8 +15,15 @@ interface DialogProps {
   dismissible?: boolean;
 }
 
+// 直前の操作がキーボードかどうか。読み込み直後（まだ何も操作していない）とマウス・タッチ操作のあとは false
+let keyboardInteraction = false;
+if (typeof document !== 'undefined') {
+  document.addEventListener('keydown', () => (keyboardInteraction = true), true);
+  document.addEventListener('pointerdown', () => (keyboardInteraction = false), true);
+}
+
 /**
- * ネイティブの <dialog>（showModal）を使ったモーダル。開いたときは data-autofocus を付けた要素にフォーカスする。
+ * ネイティブの <dialog>（showModal）を使ったモーダル。キーボード操作で開いたときは data-autofocus を付けた要素に、それ以外はダイアログ本体にフォーカスする。
  * フォーカスの閉じ込め・Esc で閉じる・背面の inert 化をブラウザに任せられる。
  */
 export function Dialog({ open, onClose, title, children, footer, tone = 'default', size = 'md', dismissible = true }: DialogProps) {
@@ -29,8 +36,11 @@ export function Dialog({ open, onClose, title, children, footer, tone = 'default
     if (!el) return;
     if (open && !el.open) {
       el.showModal();
-      // React の autoFocus は showModal より先に走るため効かない。data-autofocus の要素に明示的にフォーカスする
-      el.querySelector<HTMLElement>('[data-autofocus]')?.focus();
+      // React の autoFocus は showModal より先に走るため効かない。キーボード操作で開いたときは data-autofocus の要素へ、
+      // それ以外（読み込み直後・マウス操作）はダイアログ本体へフォーカスする。ボタンへのプログラムによるフォーカスは
+      // ブラウザがキーボード操作扱いにしてフォーカス枠を出してしまうため
+      const target = keyboardInteraction ? el.querySelector<HTMLElement>('[data-autofocus]') : null;
+      (target ?? el).focus();
     }
     if (!open && el.open) el.close();
   }, [open]);
@@ -38,6 +48,7 @@ export function Dialog({ open, onClose, title, children, footer, tone = 'default
   return (
     <dialog
       ref={ref}
+      tabIndex={-1}
       aria-labelledby={titleId}
       onCancel={(e) => {
         e.preventDefault();
@@ -48,7 +59,7 @@ export function Dialog({ open, onClose, title, children, footer, tone = 'default
       }}
       className={cx(
         // 背面（::backdrop）は index.css で暗くする。四辺の枠線と強い影で画面から浮かせる
-        'm-auto w-[calc(100%-2rem)] overflow-hidden rounded-2xl bg-surface p-0 text-fg shadow-dialog',
+        'm-auto w-[calc(100%-2rem)] overflow-hidden rounded-2xl bg-surface p-0 text-fg shadow-dialog focus:outline-none',
         'max-h-[calc(100dvh-2rem)]',
         size === 'lg' ? 'max-w-3xl' : 'max-w-xl',
         tone === 'danger' ? 'border-2 border-danger' : 'border border-line-strong',
