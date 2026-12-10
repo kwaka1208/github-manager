@@ -141,3 +141,19 @@ npm test
 ### 部品の見た目を変える
 
 色はトークンで、形（角丸・余白・サイズ）は各コンポーネントの Tailwind クラスで決めています。全体の角丸や文字サイズを変えたいときは `src/index.css` の `@theme` を、特定の部品だけなら `src/components/ui/` のファイルを編集します。
+
+## OGP 画像
+
+SNS でシェアしたときに表示される画像（1200×630）です。
+
+| ファイル                              | 役割                                                       |
+| ------------------------------------- | ---------------------------------------------------------- |
+| `design/og.svg`                       | 原本。文字はアウトライン化せずテキストのまま。公開はしない |
+| `public/og.png`                       | 公開用。`npm run og:export` で原本から書き出す             |
+| `scripts/export-og.mjs`               | 書き出しスクリプト                                         |
+| `vite.config.ts` の `OG` / `ogMeta()` | タイトル・説明・画像の代替テキストと、メタタグの差し込み   |
+
+- 文言や配色を変えるときは、**`design/og.svg` を直してから `npm run og:export` で書き出し直します**。PNG を直接編集しないでください。
+- 書き出しでは、同梱の Noto Sans JP（`@fontsource-variable/noto-sans-jp`）を読み込んだヘッドレス Chromium で撮影するので、パソコンに書体が入っていなくても同じ見た目になります。Playwright が必要です（`npm i -D playwright && npx playwright install chromium`）。
+- 画像の文言を変えたら、`vite.config.ts` の `OG.imageAlt`（`og:image:alt`）も合わせて直します。
+- 配色は「デジタル庁 標準ブルー」（`#0017C1` → `#00118F`）、白文字のコントラスト比は 12:1 以上です。

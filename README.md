@@ -44,16 +44,17 @@ npm run dev
 
 表示された URL（通常は http://localhost:5173/）をブラウザで開きます。
 
-| コマンド                          | 内容                                                                 |
-| --------------------------------- | -------------------------------------------------------------------- |
-| `npm run dev`                     | 開発サーバーを起動する（変更が即座に反映される）                     |
-| `npm run build`                   | 型チェックのうえ `dist/` に本番用ファイルを出力する                  |
-| `npm run preview`                 | ビルド結果をローカルで確認する                                       |
-| `npm run typecheck`               | TypeScript の型チェック                                              |
-| `npm run lint`                    | ESLint                                                               |
-| `npm run format` / `format:check` | Prettier で整形する／整形済みか確認する                              |
-| `npm test`                        | ユニットテスト（Vitest。全カラーセットのコントラスト比の検査を含む） |
-| `npm run check`                   | 上の確認をまとめて実行する（CI と同じ）                              |
+| コマンド                          | 内容                                                                       |
+| --------------------------------- | -------------------------------------------------------------------------- |
+| `npm run dev`                     | 開発サーバーを起動する（変更が即座に反映される）                           |
+| `npm run build`                   | 型チェックのうえ `dist/` に本番用ファイルを出力する                        |
+| `npm run preview`                 | ビルド結果をローカルで確認する                                             |
+| `npm run typecheck`               | TypeScript の型チェック                                                    |
+| `npm run lint`                    | ESLint                                                                     |
+| `npm run format` / `format:check` | Prettier で整形する／整形済みか確認する                                    |
+| `npm test`                        | ユニットテスト（Vitest。全カラーセットのコントラスト比の検査を含む）       |
+| `npm run check`                   | 上の確認をまとめて実行する（CI と同じ）                                    |
+| `npm run og:export`               | OGP 画像を書き出す（`design/og.svg` → `public/og.png`。Playwright が必要） |
 
 `npm run build` で作った `dist/` は相対パスで出力されるので、任意の静的ホスティングやサブディレクトリにそのまま置いても動きます。
 
@@ -95,8 +96,12 @@ GitHub の **Settings → Developer settings → Personal access tokens** で作
 ├── .github/workflows/
 │   ├── deploy.yml          # main への push でビルドして GitHub Pages に公開
 │   └── ci.yml              # Pull Request などでの品質チェック
+├── design/
+│   └── og.svg              # OGP 画像の原本（公開しない。PNG はここから書き出す）
 ├── docs/                   # 設計書・デザイン仕様・公開手順・操作マニュアル
-├── public/                 # そのままコピーされる静的ファイル（favicon）
+├── public/                 # そのままコピーされる静的ファイル（favicon、og.png）
+├── scripts/
+│   └── export-og.mjs       # OGP 画像の書き出し
 ├── src/
 │   ├── app/                # ルーティング（ハッシュ）、404 フォールバック、全体の組み立て
 │   ├── components/

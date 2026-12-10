@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!--
+    OGP 画像の原本（1200×630）。文字はアウトライン化せずテキストのまま。
+    書き出し：npm run og:export → public/og.png
+    PNG は直接編集せず、このファイルを直してから書き出し直すこと。
+  -->
+  <defs>
+    <style>
+      .jp { font-family: 'Noto Sans JP', 'Noto Sans JP Variable', 'Hiragino Sans', 'Yu Gothic UI', sans-serif; }
+      .mono { font-family: 'Noto Sans Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0017C1"/>
+      <stop offset="1" stop-color="#00118F"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#000040" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1120" cy="-40" r="260" fill="#ffffff" opacity="0.05"/>
+  <circle cx="1000" cy="690" r="220" fill="#ffffff" opacity="0.04"/>
+
+  <!-- ロゴとアプリ名 -->
+  <rect x="80" y="72" width="64" height="64" rx="14" fill="#ffffff"/>
+  <g transform="translate(88 80) scale(2)" fill="#0017C1">
+    <path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.53.1.72-.23.72-.5v-1.85c-2.92.63-3.54-1.24-3.54-1.24-.48-1.21-1.17-1.54-1.17-1.54-.95-.65.07-.64.07-.64 1.06.08 1.61 1.09 1.61 1.09.94 1.6 2.46 1.14 3.06.87.1-.68.37-1.14.66-1.4-2.33-.27-4.78-1.17-4.78-5.18 0-1.14.41-2.08 1.08-2.81-.11-.27-.47-1.33.1-2.77 0 0 .88-.28 2.89 1.07a10 10 0 0 1 5.25 0c2-1.35 2.88-1.07 2.88-1.07.58 1.44.22 2.5.11 2.77.67.73 1.08 1.67 1.08 2.81 0 4.02-2.46 4.9-4.8 5.16.38.33.71.97.71 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5Z"/>
+  </g>
+  <text x="164" y="116" class="jp" font-size="32" font-weight="700" fill="#ffffff">GitHub リポジトリ管理</text>
+
+  <!-- キャッチコピー -->
+  <text class="jp" font-size="58" font-weight="700" fill="#ffffff" letter-spacing="1">
+    <tspan x="80" y="262">リポジトリの説明を、</tspan>
+    <tspan x="80" y="346">まとめて書き換える。</tspan>
+  </text>
+  <text x="80" y="410" class="jp" font-size="26" font-weight="500" fill="#E8F1FE">一括編集・アーカイブ・削除を、ブラウザだけで。</text>
+
+  <!-- 特長 -->
+  <g class="jp" font-size="18" font-weight="700" fill="#ffffff">
+    <rect x="80" y="452" width="152" height="42" rx="21" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/>
+    <text x="156" y="479" text-anchor="middle">サーバー不要</text>
+    <rect x="246" y="452" width="240" height="42" rx="21" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/>
+    <text x="366" y="479" text-anchor="middle">データはブラウザに保存</text>
+    <rect x="500" y="452" width="214" height="42" rx="21" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/>
+    <text x="607" y="479" text-anchor="middle">GitHub Pages で公開</text>
+  </g>
+
+  <!-- 署名 -->
+  <text x="80" y="566" class="jp" font-size="20" fill="#C5D7FB">© crossroads inc.</text>
+
+  <!-- 画面イメージ（一覧の表） -->
+  <g transform="translate(756 150)" filter="url(#shadow)">
+    <rect width="372" height="352" rx="16" fill="#ffffff"/>
+    <rect width="372" height="52" rx="16" fill="#F1F2F6"/>
+    <rect y="36" width="372" height="16" fill="#F1F2F6"/>
+    <line x1="0" y1="52" x2="372" y2="52" stroke="#767676" stroke-width="2"/>
+    <text x="64" y="33" class="jp" font-size="15" font-weight="700" fill="#1A1A1A">リポジトリ</text>
+    <text x="196" y="33" class="jp" font-size="15" font-weight="700" fill="#1A1A1A">説明（編集可）</text>
+    <rect x="22" y="18" width="20" height="20" rx="4" fill="#ffffff" stroke="#767676" stroke-width="2"/>
+
+    <!-- 行 1 -->
+    <rect x="22" y="80" width="20" height="20" rx="4" fill="#ffffff" stroke="#767676" stroke-width="2"/>
+    <text x="64" y="96" class="mono" font-size="14" font-weight="700" fill="#0017C1">octo/api</text>
+    <rect x="196" y="76" width="152" height="28" rx="6" fill="#ffffff" stroke="#767676" stroke-width="1.5"/>
+    <rect x="206" y="87" width="104" height="6" rx="3" fill="#C9CCD4"/>
+    <line x1="0" y1="124" x2="372" y2="124" stroke="#D9DBE1"/>
+
+    <!-- 行 2：未反映の変更 -->
+    <rect x="22" y="154" width="20" height="20" rx="4" fill="#ffffff" stroke="#767676" stroke-width="2"/>
+    <text x="64" y="170" class="mono" font-size="14" font-weight="700" fill="#0017C1">octo/web</text>
+    <rect x="196" y="146" width="152" height="30" rx="6" fill="#FFF4C2" stroke="#9C7400" stroke-width="2.5"/>
+    <rect x="206" y="158" width="124" height="6" rx="3" fill="#6E4D00" opacity="0.55"/>
+    <rect x="196" y="182" width="56" height="20" rx="5" fill="#FFF4C2" stroke="#9C7400" stroke-width="1.5"/>
+    <text x="224" y="197" text-anchor="middle" class="jp" font-size="12" font-weight="700" fill="#6E4D00">未反映</text>
+    <line x1="0" y1="214" x2="372" y2="214" stroke="#D9DBE1"/>
+
+    <!-- 行 3：選択中（アーカイブ・削除の対象） -->
+    <rect x="0" y="215" width="372" height="69" fill="#FDEEEE"/>
+    <rect x="22" y="240" width="20" height="20" rx="4" fill="#0017C1"/>
+    <path d="M26.5 250.5l4 4 7.5-8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="64" y="256" class="mono" font-size="14" font-weight="700" fill="#0017C1">octo/old-demo</text>
+    <rect x="196" y="236" width="152" height="28" rx="6" fill="#ffffff" stroke="#767676" stroke-width="1.5"/>
+    <rect x="206" y="247" width="80" height="6" rx="3" fill="#C9CCD4"/>
+    <line x1="0" y1="284" x2="372" y2="284" stroke="#D9DBE1"/>
+
+    <!-- 操作ボタン -->
+    <rect x="22" y="302" width="156" height="34" rx="8" fill="#0017C1"/>
+    <text x="100" y="325" text-anchor="middle" class="jp" font-size="14" font-weight="700" fill="#ffffff">説明を反映（1）</text>
+    <rect x="190" y="302" width="160" height="34" rx="8" fill="#ffffff" stroke="#CE0000" stroke-width="2"/>
+    <text x="270" y="325" text-anchor="middle" class="jp" font-size="14" font-weight="700" fill="#B30000">アーカイブ（1）</text>
+  </g>
+</svg>

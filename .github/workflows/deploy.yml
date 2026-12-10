@@ -52,6 +52,8 @@ jobs:
         env:
           # 例："/github-manager/"。ユーザーサイトや独自ドメインでは "/"
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          # 例："https://<owner>.github.io/github-manager"。OGP 画像の絶対 URL に使う
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

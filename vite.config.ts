@@ -27,6 +27,49 @@ function resolveBase(): string {
   return './';
 }
 
+/** OGP・Twitter カードの文言。画像（design/og.svg）の文言を変えたら alt も合わせて直す */
+const OG = {
+  siteName: 'GitHub リポジトリ管理',
+  title: 'GitHub リポジトリ管理',
+  description: 'GitHub リポジトリの説明の一括編集・アーカイブ・削除を、ブラウザだけで。データはブラウザ内に保存し、サーバーは不要です。',
+  imageAlt: 'GitHub リポジトリ管理：リポジトリの説明を、まとめて書き換える。一括編集・アーカイブ・削除を、ブラウザだけで。',
+};
+
+/**
+ * OGP のメタタグを差し込む。SNS は og:image に絶対 URL を求めるため、
+ * GitHub Actions で actions/configure-pages の base_url を SITE_URL として渡し、そこから組み立てる。
+ * SITE_URL が無いとき（ローカル）は相対パスにする。リポジトリ名はソースに書かない。
+ */
+function ogMeta(): Plugin {
+  const siteUrl = process.env.SITE_URL?.trim().replace(/\/*$/, '/');
+  const image = siteUrl ? `${siteUrl}og.png` : './og.png';
+  const meta = (attr: 'property' | 'name', key: string, content: string) => ({
+    tag: 'meta',
+    attrs: { [attr]: key, content },
+    injectTo: 'head' as const,
+  });
+  return {
+    name: 'og-meta',
+    transformIndexHtml() {
+      return [
+        meta('property', 'og:type', 'website'),
+        meta('property', 'og:locale', 'ja_JP'),
+        meta('property', 'og:site_name', OG.siteName),
+        meta('property', 'og:title', OG.title),
+        meta('property', 'og:description', OG.description),
+        ...(siteUrl ? [meta('property', 'og:url', siteUrl)] : []),
+        meta('property', 'og:image', image),
+        meta('property', 'og:image:type', 'image/png'),
+        meta('property', 'og:image:width', '1200'),
+        meta('property', 'og:image:height', '630'),
+        meta('property', 'og:image:alt', OG.imageAlt),
+        meta('name', 'twitter:card', 'summary_large_image'),
+        meta('name', 'twitter:image:alt', OG.imageAlt),
+      ];
+    },
+  };
+}
+
 /** SPA の 404 フォールバック：index.html を 404.html として複製する */
 function spaFallback(): Plugin {
   let outDir = 'dist';
@@ -44,7 +87,7 @@ function spaFallback(): Plugin {
 
 export default defineConfig({
   base: resolveBase(),
-  plugins: [react(), tailwindcss(), spaFallback()],
+  plugins: [react(), tailwindcss(), ogMeta(), spaFallback()],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
   },
