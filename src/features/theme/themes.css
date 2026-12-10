@@ -1,0 +1,203 @@
+/*
+ * カラーセット（テーマトークン）
+ *
+ * デジタル庁デザインシステム（DADS）の「プリミティブカラー → セマンティックトークン」の考え方に沿い、
+ * コンポーネントは必ずここで定義したセマンティックトークン（--c-*）だけを参照する。
+ * 個々の色コード（プリミティブ）は各テーマのブロックの中だけに書く。
+ *
+ * テーマは <html data-theme="..."> で切り替わる。値を変えたら `npm test` を実行すると、
+ * src/features/theme/contrast.test.ts が全テーマのコントラスト比（WCAG 2.x AA）を検査する。
+ *
+ * トークン一覧
+ *   --c-bg               ページ背景
+ *   --c-surface          カード・パネル・表の背景
+ *   --c-surface-muted    表のヘッダー、補助的な面
+ *   --c-text             本文
+ *   --c-text-muted       補足テキスト
+ *   --c-border           区切り線（装飾）
+ *   --c-border-strong    入力欄など操作要素の枠線（非テキスト 3:1 以上）
+ *   --c-primary          主ボタン・リンク・選択中ナビ
+ *   --c-primary-hover    主ボタンのホバー
+ *   --c-primary-active   主ボタンの押下中
+ *   --c-on-primary       主ボタン上の文字
+ *   --c-primary-subtle   選択中ナビ・情報系の淡い背景
+ *   --c-secondary        セカンダリ（枠線）ボタンの文字・枠
+ *   --c-secondary-hover-bg セカンダリボタンのホバー背景
+ *   --c-accent           アクセント（グラフのバー・アイコン）
+ *   --c-link-visited     訪問済みリンク
+ *   --c-danger / -hover / --c-on-danger / --c-danger-subtle / --c-danger-text   削除などの危険操作・エラー
+ *   --c-success-text / --c-success-subtle   成功
+ *   --c-warning-text / --c-warning-subtle / --c-warning-border   未反映の変更・注意
+ *   --c-focus-outline / --c-focus-ring   フォーカスリング（DADS: 黒の 4px アウトライン＋黄色のリング）
+ */
+
+/* ---------- 1. デジタル庁 標準ブルー（既定） ---------- */
+:root,
+[data-theme='blue'] {
+  color-scheme: light;
+  --c-bg: #f5f7fb;
+  --c-surface: #ffffff;
+  --c-surface-muted: #f1f2f6;
+  --c-text: #1a1a1a;
+  --c-text-muted: #4d4d4d;
+  --c-border: #d9dbe1;
+  --c-border-strong: #767676;
+  --c-primary: #0017c1;
+  --c-primary-hover: #00118f;
+  --c-primary-active: #000060;
+  --c-on-primary: #ffffff;
+  --c-primary-subtle: #e8f1fe;
+  --c-secondary: #0017c1;
+  --c-secondary-hover-bg: #e8f1fe;
+  --c-accent: #0066be;
+  --c-link-visited: #5c10be;
+  --c-danger: #ce0000;
+  --c-danger-hover: #a90000;
+  --c-on-danger: #ffffff;
+  --c-danger-subtle: #fdeeee;
+  --c-danger-text: #b30000;
+  --c-success-text: #197a4b;
+  --c-success-subtle: #e6f5ec;
+  --c-warning-text: #6e4d00;
+  --c-warning-subtle: #fff4c2;
+  --c-warning-border: #9c7400;
+  --c-focus-outline: #000000;
+  --c-focus-ring: #ffd43d;
+  --c-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 6px rgb(0 0 0 / 0.06);
+}
+
+/* ---------- 2. シーグリーン / ティール ---------- */
+[data-theme='teal'] {
+  color-scheme: light;
+  --c-bg: #f3f8f7;
+  --c-surface: #ffffff;
+  --c-surface-muted: #eef4f3;
+  --c-text: #1a1a1a;
+  --c-text-muted: #4a4f4e;
+  --c-border: #d3dfdc;
+  --c-border-strong: #6f7a78;
+  --c-primary: #00665c;
+  --c-primary-hover: #004d45;
+  --c-primary-active: #00352f;
+  --c-on-primary: #ffffff;
+  --c-primary-subtle: #e1f3ef;
+  --c-secondary: #00665c;
+  --c-secondary-hover-bg: #e1f3ef;
+  --c-accent: #00718f;
+  --c-link-visited: #5c3a8f;
+  --c-danger: #c40000;
+  --c-danger-hover: #a00000;
+  --c-on-danger: #ffffff;
+  --c-danger-subtle: #fdeeee;
+  --c-danger-text: #b30000;
+  --c-success-text: #1d6b3f;
+  --c-success-subtle: #e4f4e9;
+  --c-warning-text: #6e4d00;
+  --c-warning-subtle: #fff4c2;
+  --c-warning-border: #9c7400;
+  --c-focus-outline: #000000;
+  --c-focus-ring: #ffd43d;
+  --c-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 6px rgb(0 0 0 / 0.06);
+}
+
+/* ---------- 3. インディゴ / パープル ---------- */
+[data-theme='indigo'] {
+  color-scheme: light;
+  --c-bg: #f6f5fb;
+  --c-surface: #ffffff;
+  --c-surface-muted: #f1eff8;
+  --c-text: #1a1a1a;
+  --c-text-muted: #4d4a57;
+  --c-border: #dcd8e8;
+  --c-border-strong: #75718a;
+  --c-primary: #3f2b96;
+  --c-primary-hover: #32227a;
+  --c-primary-active: #231654;
+  --c-on-primary: #ffffff;
+  --c-primary-subtle: #eeebf9;
+  --c-secondary: #4b2e83;
+  --c-secondary-hover-bg: #eeebf9;
+  --c-accent: #6a3fb5;
+  --c-link-visited: #7a2777;
+  --c-danger: #c8102e;
+  --c-danger-hover: #a20c25;
+  --c-on-danger: #ffffff;
+  --c-danger-subtle: #fdeef0;
+  --c-danger-text: #b00d28;
+  --c-success-text: #197a4b;
+  --c-success-subtle: #e6f5ec;
+  --c-warning-text: #6e4d00;
+  --c-warning-subtle: #fff4c2;
+  --c-warning-border: #9c7400;
+  --c-focus-outline: #000000;
+  --c-focus-ring: #ffd43d;
+  --c-shadow: 0 1px 2px rgb(20 10 60 / 0.06), 0 2px 6px rgb(20 10 60 / 0.07);
+}
+
+/* ---------- 4. スレート / モノクローム ---------- */
+[data-theme='slate'] {
+  color-scheme: light;
+  --c-bg: #f3f4f6;
+  --c-surface: #ffffff;
+  --c-surface-muted: #eef0f3;
+  --c-text: #111827;
+  --c-text-muted: #475569;
+  --c-border: #d6dae1;
+  --c-border-strong: #6b7280;
+  --c-primary: #334155;
+  --c-primary-hover: #1e293b;
+  --c-primary-active: #0f172a;
+  --c-on-primary: #ffffff;
+  --c-primary-subtle: #e9edf2;
+  --c-secondary: #334155;
+  --c-secondary-hover-bg: #e9edf2;
+  --c-accent: #475569;
+  --c-link-visited: #4c3b7a;
+  --c-danger: #b91c1c;
+  --c-danger-hover: #991b1b;
+  --c-on-danger: #ffffff;
+  --c-danger-subtle: #fdeeee;
+  --c-danger-text: #a51818;
+  --c-success-text: #166534;
+  --c-success-subtle: #e5f3ea;
+  --c-warning-text: #6e4d00;
+  --c-warning-subtle: #fff4c2;
+  --c-warning-border: #9c7400;
+  --c-focus-outline: #000000;
+  --c-focus-ring: #ffd43d;
+  --c-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 6px rgb(0 0 0 / 0.06);
+}
+
+/* ---------- 5. ダークモード ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --c-bg: #111318;
+  --c-surface: #1b1e25;
+  --c-surface-muted: #23272f;
+  --c-text: #f1f3f5;
+  --c-text-muted: #b4bac5;
+  --c-border: #343a46;
+  --c-border-strong: #8b93a1;
+  --c-primary: #8db0ff;
+  --c-primary-hover: #a9c3ff;
+  --c-primary-active: #c6d7ff;
+  --c-on-primary: #0a1440;
+  --c-primary-subtle: #1d2a4d;
+  --c-secondary: #a9c3ff;
+  --c-secondary-hover-bg: #1d2a4d;
+  --c-accent: #6fc8e0;
+  --c-link-visited: #cfb0ff;
+  --c-danger: #ff8a80;
+  --c-danger-hover: #ffa59d;
+  --c-on-danger: #2a0400;
+  --c-danger-subtle: #3b1d20;
+  --c-danger-text: #ffb3ac;
+  --c-success-text: #7ed9a5;
+  --c-success-subtle: #17301f;
+  --c-warning-text: #ffe28a;
+  --c-warning-subtle: #3a3212;
+  --c-warning-border: #b29a3e;
+  --c-focus-outline: #ffd43d;
+  --c-focus-ring: #000000;
+  --c-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.35);
+}

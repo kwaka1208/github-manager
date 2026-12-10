@@ -1,34 +1,65 @@
-# GitHub リポジトリ管理シート
+# GitHub リポジトリ管理
 
-Google スプレッドシートに GitHub のリポジトリ一覧を取り込み、シート上で説明（Description）の書き換えや、リポジトリのアーカイブ・削除をまとめて行う Apps Script です。
+GitHub のリポジトリの説明（Description）をまとめて書き換えたり、不要なリポジトリをまとめてアーカイブ・削除したりするための Web アプリです。ブラウザだけで動き、データはそのブラウザの中に保存します。
+
+> **v2 で作り直しました。** 以前は Google スプレッドシートに組み込む Apps Script（GAS）でしたが、スプレッドシートへの依存をなくし、React 19 で作ったスタンドアロンの Web アプリに移行しました。GitHub Pages で公開でき、Fork や「Use this template」でコピーすれば、ソースを書き換えずに自分用として公開できます。旧版の機能はすべて引き継いでいます（[旧版との対応](docs/architecture.md#旧版gasからの移行)）。
 
 ## できること
 
 - 自分が所有するリポジトリ、または指定した Organization のリポジトリを一覧で取得する
-- 「説明（編集可）」列を書き換えると、そのセルが黄色になる（未反映の印）
-- メニューから実行すると、書き換えた行だけを GitHub に送る
-- 結果は「反映結果」列に残る。アーカイブ済み、編集権限なし、350 文字超えの行は送らずにスキップする
-- 「選択」列にチェックを入れたリポジトリを、まとめてアーカイブ・削除できる
+- 表の中で説明を書き換え、変更した行だけをまとめて GitHub に反映する（変更した欄は黄色＋「未反映」表示）
+- チェックしたリポジトリをまとめてアーカイブ・削除する（削除は件数の入力で確認）
+- 結果を行ごとに「反映結果」として残す。アーカイブ済み・編集権限なし・350 文字超えは送らずにスキップする
+- キーワード検索、公開範囲・状態・権限・フォークでの絞り込み、並び替え
+- ダッシュボードで件数・内訳・言語・未反映の変更・直近の操作結果を確認する
+- JSON でバックアップ・復元、CSV で書き出し・説明の一括読み込み
+- 5 種類のカラーセット（デジタル庁 標準ブルー／ティール／インディゴ／スレート／ダーク）をすぐに切り替える
 
-## シートの列
+詳しい操作は [操作マニュアル](docs/user-guide.md) を見てください。
 
-| 列 | 内容 |
-|---|---|
-| **選択** | チェックボックス。アーカイブ・削除の対象を選ぶ（チェックした行は薄い赤になる） |
-| ID / リポジトリ | GitHub のリポジトリ ID と `owner/name` |
-| **説明（編集可）** | 説明を変えたいときに書き換える |
-| 公開範囲 / アーカイブ / 編集権限 | 取得時の状態 |
-| URL / 最終プッシュ | 参考情報 |
-| 反映結果 | 最後に反映した日時、または失敗・スキップの理由 |
-| _取得時の説明（非表示） | 変更を判定するための元の値。触らないでください |
+## 自分の環境にコピーして公開する
 
-「選択」と「説明（編集可）」以外の列には警告付きの保護がかかっています。誤って編集しようとすると確認が出ます。
+ソースコードを書き換える必要はありません。
 
-## セットアップ
+1. このリポジトリを **Fork** するか、**Use this template → Create a new repository** で自分のアカウントにコピーします。リポジトリ名は自由に決めてかまいません。
+2. コピーしたリポジトリの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選びます。
+3. `main` ブランチに push すると、自動でビルドされて公開されます。すぐに公開したいときは **Actions → Deploy to GitHub Pages → Run workflow** を実行します。
+4. 公開先は `https://<あなたのユーザー名>.github.io/<リポジトリ名>/` です（Actions の実行結果にも URL が表示されます）。
 
-### 1. GitHub のトークンを作る
+> **Fork した場合**：Fork 先では GitHub Actions が初めは止まっています。**Actions** タブを開き、「I understand my workflows, go ahead and enable them」を押して有効にしてから、上の手順 3 を行ってください。
 
-GitHub の Settings → Developer settings → Personal access tokens で作成します。
+シークレットの登録は不要です。ワークフローは `GITHUB_TOKEN` と `pages: write` / `id-token: write` の権限だけで動きます。独自ドメインやユーザーサイト（`<ユーザー名>.github.io` リポジトリ）でも、ベースパスは自動で決まります。詳しくは [公開・デプロイ手順](docs/deployment.md) を見てください。
+
+## ローカルで動かす
+
+必要なもの：**Node.js 22.12 以上**（`.nvmrc` は 22）と npm。
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+表示された URL（通常は http://localhost:5173/）をブラウザで開きます。
+
+| コマンド                          | 内容                                                                 |
+| --------------------------------- | -------------------------------------------------------------------- |
+| `npm run dev`                     | 開発サーバーを起動する（変更が即座に反映される）                     |
+| `npm run build`                   | 型チェックのうえ `dist/` に本番用ファイルを出力する                  |
+| `npm run preview`                 | ビルド結果をローカルで確認する                                       |
+| `npm run typecheck`               | TypeScript の型チェック                                              |
+| `npm run lint`                    | ESLint                                                               |
+| `npm run format` / `format:check` | Prettier で整形する／整形済みか確認する                              |
+| `npm test`                        | ユニットテスト（Vitest。全カラーセットのコントラスト比の検査を含む） |
+| `npm run check`                   | 上の確認をまとめて実行する（CI と同じ）                              |
+
+`npm run build` で作った `dist/` は相対パスで出力されるので、任意の静的ホスティングやサブディレクトリにそのまま置いても動きます。
+
+## はじめに必要なもの：GitHub のトークン
+
+GitHub の **Settings → Developer settings → Personal access tokens** で作成し、アプリの「設定」画面で登録します。
 
 - **Fine-grained token（推奨）**
   - Repository access：対象のリポジトリ（すべて、または選択）
@@ -36,68 +67,68 @@ GitHub の Settings → Developer settings → Personal access tokens で作成�
   - Organization のリポジトリを扱う場合は、Resource owner にその Organization を選ぶ
 - **Classic token**：`repo` スコープ（公開リポジトリだけなら `public_repo`）。削除も使う場合は `delete_repo` も必要
 
-Fine-grained token の `Administration: Read and write` があれば、説明の変更・アーカイブ・削除のすべてができます。
+トークンは既定でタブを閉じると消えます（sessionStorage）。「このブラウザに記憶する」を選んだときだけ localStorage に保存します。トークンは GitHub API（`api.github.com`）にだけ送り、バックアップにも含めません。
 
-### 2. スプレッドシートにスクリプトを入れる
+## データの保存とバックアップ
 
-1. 新しい Google スプレッドシートを作る
-2. 「拡張機能」→「Apps Script」を開く
-3. 次の 4 ファイルを作り、同名ファイルの中身を貼り付ける
-   `config.gs` / `main.gs` / `service_github.gs` / `repo_sheet.gs`
-4. 「プロジェクトの設定」で「appsscript.json マニフェスト ファイルをエディタで表示する」をオンにし、`appsscript.json` の中身を貼り付ける
-5. 保存してスプレッドシートを再読み込みすると、メニューに「GitHub」が出る
+- 一覧・編集中の説明・反映結果は **IndexedDB**、設定とカラーセットは **localStorage** に保存します。リロードしても残ります。
+- 同じ `<ユーザー名>.github.io` に複数のリポジトリを公開しても混ざらないよう、保存キーには「アプリ ID ＋ 公開パス」の名前空間（例：`github-manager@/github-manager/`）を付けています。
+- **ブラウザの閲覧履歴データやサイトデータを削除すると、作業データも消えます。** 大きな作業の前や別の PC に移るときは、「データ管理」から JSON バックアップを書き出してください。
 
-#### clasp を使う場合
+## 技術構成
 
-`.clasp.json` は各自の環境ごとに異なるため、Git では管理していません（`.gitignore` に記載）。`.clasp.json.example` をコピーして `.clasp.json` を作り、`scriptId` を、スクリプトを入れたいスプレッドシートの Apps Script のスクリプト ID に書き換えてから push します。スクリプト ID は Apps Script エディタの「プロジェクトの設定」で確認できます。
+| 項目         | 採用技術                                                                                                    |
+| ------------ | ----------------------------------------------------------------------------------------------------------- |
+| UI           | React 19.3（`ref` を通常の props として扱う、`useActionState`、`<title>` の自動反映など React 19 の書き方） |
+| 言語         | TypeScript 6.0（`strict`、`exactOptionalPropertyTypes`、`noUncheckedIndexedAccess`）                        |
+| ビルド       | Vite 8                                                                                                      |
+| スタイル     | Tailwind CSS 4 ＋ CSS カスタムプロパティ（デザイントークン）                                                |
+| 検証         | zod（GitHub API のレスポンスとバックアップの形式）                                                          |
+| フォント     | Noto Sans JP（`@fontsource-variable/noto-sans-jp` で同梱。外部の CDN を使わない）                           |
+| テスト・品質 | Vitest、ESLint（typescript-eslint・react-hooks）、Prettier                                                  |
+| 公開         | GitHub Actions ＋ GitHub Pages（`actions/deploy-pages`）                                                    |
 
-```bash
-npm install -g @google/clasp
-cp .clasp.json.example .clasp.json
-clasp login
-clasp push
+## ディレクトリ構成
+
+```
+.
+├── .github/workflows/
+│   ├── deploy.yml          # main への push でビルドして GitHub Pages に公開
+│   └── ci.yml              # Pull Request などでの品質チェック
+├── docs/                   # 設計書・デザイン仕様・公開手順・操作マニュアル
+├── public/                 # そのままコピーされる静的ファイル（favicon）
+├── src/
+│   ├── app/                # ルーティング（ハッシュ）、404 フォールバック、全体の組み立て
+│   ├── components/
+│   │   ├── layout/         # ヘッダー・サイドバー・フッター、画面の外枠
+│   │   └── ui/             # ボタン・入力欄・ダイアログ・お知らせなどの汎用部品
+│   ├── features/
+│   │   ├── dashboard/      # ダッシュボード（集計）
+│   │   ├── data/           # バックアップ・CSV の入出力、データ管理画面
+│   │   ├── help/           # 使い方
+│   │   ├── repos/          # 一覧・編集・一括操作（中心となる機能）
+│   │   ├── settings/       # トークン・取得対象の設定
+│   │   └── theme/          # カラーセット（テーマトークン・切替）
+│   ├── lib/
+│   │   ├── github/         # GitHub REST API クライアント
+│   │   └── storage/        # 名前空間付きの localStorage / IndexedDB
+│   ├── index.css           # Tailwind とデザイントークンの接続、基本スタイル
+│   └── main.tsx            # エントリポイント
+├── index.html
+└── vite.config.ts          # ベースパスの自動決定、404.html の生成
 ```
 
-push の対象は `.gs` ファイルと `appsscript.json` だけです（`.claspignore` で指定）。
+## ドキュメント
 
-スプレッドシートを新しく作る場合は、`.clasp.json` を作らずに `clasp create --type sheets --title "GitHub リポジトリ管理" --rootDir .` を実行すると、スプレッドシートと `.clasp.json` が作られます。
-
-### 3. 初期設定
-
-1. 「GitHub」→「初期設定（トークン・取得対象）」を実行する（初回は Google の承認画面が出る）
-2. トークンを入力する
-3. 取得対象を入力する。自分のリポジトリなら空欄、Organization なら Organization 名
-4. 「GitHub ユーザー〇〇として接続できました」と出れば完了
-
-トークンは Script Properties に保存され、シートには書かれません。入力ダイアログには入力中の文字がそのまま表示されるので、画面共有中は避けてください。
-
-## 使い方
-
-1. 「GitHub」→「リポジトリ一覧を取得」
-2. 「説明（編集可）」列を書き換える（変更したセルは黄色になる）
-3. 「GitHub」→「説明の変更を GitHub に反映」で、確認ダイアログの内容を見て「はい」
-
-### アーカイブ・削除
-
-1. 対象の行の「選択」列にチェックを入れる
-2. 「GitHub」→「チェックしたリポジトリをアーカイブ」または「チェックしたリポジトリを削除…」
-3. 確認ダイアログで対象のリポジトリを確かめる
-   - アーカイブ：「はい」で実行。読み取り専用になるだけで、GitHub の Settings からいつでも解除できます
-   - 削除：**削除する件数を半角数字で入力**して OK。件数が一致しないと中止します
-
-削除に成功した行はシートから消えます。失敗・スキップした行は残り、「反映結果」列に理由が入ります。誤操作を防ぐため、処理が終わるとチェックはすべて外れます。
-
-> **削除は元に戻せません。** コード・Issue・Pull Request・Wiki・リリースなどがすべて消えます。迷ったら、まずアーカイブを使ってください。
-
-一覧を取得し直すとシートは作り直されます。未反映の変更が残っている場合は、取得前に確認が出ます。
-
-## 注意点
-
-- 説明内の改行はスペースに置き換えて送ります
-- 説明を空欄にすると、GitHub 側の説明も空になります
-- 取得後にリポジトリ名が変わった場合、そのリポジトリの更新は失敗します。一覧を取得し直してください
-- 自分のリポジトリは「自分が所有するもの」だけを取得します（コラボレーターとして参加しているものは含みません）
+| ドキュメント                                   | 内容                                                                                                       |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [docs/architecture.md](docs/architecture.md)   | 設計書：構成、データモデル、保存方式、GitHub API の使い方、旧版からの移行                                  |
+| [docs/design-system.md](docs/design-system.md) | UI／デザイン仕様：デジタル庁デザインシステム準拠の方針、タイポグラフィ、カラーセットの仕組みとカスタマイズ |
+| [docs/deployment.md](docs/deployment.md)       | 公開・デプロイ手順：Fork／テンプレートからの公開、ベースパス、404 対策、トラブルシューティング             |
+| [docs/user-guide.md](docs/user-guide.md)       | 操作マニュアル：全機能の使い方、エクスポート／インポート、注意点                                           |
 
 ## ライセンス
 
 [MIT License](LICENSE)
+
+© crossroads inc.

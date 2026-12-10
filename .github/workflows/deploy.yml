@@ -1,0 +1,70 @@
+# main ブランチへの push で、ビルドして GitHub Pages に公開する。
+#
+# - 個人用のシークレットは不要。GITHUB_TOKEN と pages: write / id-token: write の権限だけで動く。
+# - リポジトリ名はソースに書かず、actions/configure-pages が返す base_path（例："/my-copy"）から
+#   ビルド時にベースパスを決める。Fork・「Use this template」でコピーしても、独自ドメインでもそのまま動く。
+# - 事前に Settings > Pages > Build and deployment > Source を「GitHub Actions」にしておくこと。
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 公開は 1 本ずつ。実行中のデプロイは途中で止めない
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check, lint and test
+        run: |
+          npm run typecheck
+          npm run lint
+          npm test
+
+      - name: Build
+        run: npm run build
+        env:
+          # 例："/github-manager/"。ユーザーサイトや独自ドメインでは "/"
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja" data-theme="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="GitHub リポジトリの説明編集・アーカイブ・削除を、ブラウザだけでまとめて行う管理ツール" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>GitHub リポジトリ管理</title>
+    <script>
+      // テーマのちらつき防止：CSS より先に保存済みのカラーセットを適用する。
+      // キーの規則は src/lib/storage/namespace.ts と同じ（アプリ ID ＋ 公開パス）。
+      (function () {
+        try {
+          var base = new URL('%BASE_URL%', location.href).pathname;
+          var raw = localStorage.getItem('github-manager@' + base + ':theme');
+          var theme = raw ? JSON.parse(raw) : null;
+          if (/^(blue|teal|indigo|slate|dark)$/.test(theme)) document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>このアプリを使うには JavaScript を有効にしてください。</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
