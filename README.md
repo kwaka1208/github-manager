@@ -4,6 +4,8 @@ GitHub のリポジトリの説明（Description）をまとめて書き換え�
 
 > **v2 で作り直しました。** 以前は Google スプレッドシートに組み込む Apps Script（GAS）でしたが、スプレッドシートへの依存をなくし、React 19 で作ったスタンドアロンの Web アプリに移行しました。GitHub Pages で公開でき、Fork や「Use this template」でコピーすれば、ソースを書き換えずに自分用として公開できます。旧版の機能はすべて引き継いでいます（[旧版との対応](docs/architecture.md#旧版gasからの移行)）。
 
+**公開版**：https://kwaka1208.github.io/github-manager/
+
 ## できること
 
 - 自分が所有するリポジトリ、または指定した Organization のリポジトリを一覧で取得する
@@ -68,7 +70,24 @@ GitHub の **Settings → Developer settings → Personal access tokens** で作
   - Organization のリポジトリを扱う場合は、Resource owner にその Organization を選ぶ
 - **Classic token**：`repo` スコープ（公開リポジトリだけなら `public_repo`）。削除も使う場合は `delete_repo` も必要
 
-トークンは既定でタブを閉じると消えます（sessionStorage）。「このブラウザに記憶する」を選んだときだけ localStorage に保存します。トークンは GitHub API（`api.github.com`）にだけ送り、バックアップにも含めません。
+### トークンの保存場所と注意点
+
+| 設定                                   | 保存先         | 消えるタイミング                                         |
+| -------------------------------------- | -------------- | -------------------------------------------------------- |
+| 「このブラウザに記憶する」オフ（既定） | sessionStorage | そのタブを閉じたとき                                     |
+| 「このブラウザに記憶する」オン         | localStorage   | 「トークンを削除」または「すべて削除する」を実行するまで |
+
+- 保存キーは `github-manager@/<公開パス>/:github-token` です（例：`github-manager@/github-manager/:github-token`）。
+- 値は**暗号化せず、文字列のまま**保存します。ブラウザの開発者ツールで見ることができます。
+- 送信先は GitHub API（`api.github.com`）だけです。JSON・CSV のバックアップには含めません。
+- **同じオリジンのページからは読めます。** 保存キーの名前空間はデータが混ざらないための仕組みで、読み取りを防ぐものではありません。localStorage は `https://<ユーザー名>.github.io` 単位で共有されるため、同じアカウントで GitHub Pages に公開している他のリポジトリのページや、悪意のあるブラウザ拡張機能からは、技術的に読み取れます。sessionStorage はタブごとに分かれるので、他のタブで開いたページからは読まれません。
+
+おすすめの使い方：
+
+- 基本は「記憶する」をオフで使う
+- Fine-grained token で対象リポジトリを絞り、有効期限を短めにする
+- 共用の PC では「記憶する」を使わない
+- 同じオリジンに信頼できないページを公開しない（気になる場合は独自ドメインなど別のオリジンで公開する）
 
 ## データの保存とバックアップ
 
