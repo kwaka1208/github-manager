@@ -45,6 +45,7 @@
   --color-focus-ring: var(--c-focus-ring);
 
   --shadow-card: var(--c-shadow);
+  --shadow-dialog: var(--c-shadow-dialog);
 }
 
 @theme {
@@ -148,7 +149,9 @@
     border: 0;
   }
 
+  /* モーダルの背面：暗くして少しぼかし、ダイアログが画面に埋もれないようにする */
   dialog::backdrop {
-    background: rgb(0 0 0 / 0.5);
+    background: var(--c-backdrop);
+    backdrop-filter: blur(3px);
   }
 }

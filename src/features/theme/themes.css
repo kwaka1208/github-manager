@@ -29,6 +29,7 @@
  *   --c-success-text / --c-success-subtle   成功
  *   --c-warning-text / --c-warning-subtle / --c-warning-border   未反映の変更・注意
  *   --c-focus-outline / --c-focus-ring   フォーカスリング（DADS: 黒の 4px アウトライン＋黄色のリング）
+ *   --c-backdrop / --c-shadow-dialog     モーダルの背面の暗さ、ダイアログの影
  */
 
 /* ---------- 1. デジタル庁 標準ブルー（既定） ---------- */
@@ -64,6 +65,8 @@
   --c-focus-outline: #000000;
   --c-focus-ring: #ffd43d;
   --c-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 6px rgb(0 0 0 / 0.06);
+  --c-backdrop: rgb(10 15 40 / 0.6);
+  --c-shadow-dialog: 0 24px 64px rgb(0 0 0 / 0.35), 0 4px 16px rgb(0 0 0 / 0.2);
 }
 
 /* ---------- 2. シーグリーン / ティール ---------- */
@@ -98,6 +101,8 @@
   --c-focus-outline: #000000;
   --c-focus-ring: #ffd43d;
   --c-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 6px rgb(0 0 0 / 0.06);
+  --c-backdrop: rgb(10 15 40 / 0.6);
+  --c-shadow-dialog: 0 24px 64px rgb(0 0 0 / 0.35), 0 4px 16px rgb(0 0 0 / 0.2);
 }
 
 /* ---------- 3. インディゴ / パープル ---------- */
@@ -132,6 +137,8 @@
   --c-focus-outline: #000000;
   --c-focus-ring: #ffd43d;
   --c-shadow: 0 1px 2px rgb(20 10 60 / 0.06), 0 2px 6px rgb(20 10 60 / 0.07);
+  --c-backdrop: rgb(10 15 40 / 0.6);
+  --c-shadow-dialog: 0 24px 64px rgb(0 0 0 / 0.35), 0 4px 16px rgb(0 0 0 / 0.2);
 }
 
 /* ---------- 4. スレート / モノクローム ---------- */
@@ -166,6 +173,8 @@
   --c-focus-outline: #000000;
   --c-focus-ring: #ffd43d;
   --c-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 6px rgb(0 0 0 / 0.06);
+  --c-backdrop: rgb(10 15 40 / 0.6);
+  --c-shadow-dialog: 0 24px 64px rgb(0 0 0 / 0.35), 0 4px 16px rgb(0 0 0 / 0.2);
 }
 
 /* ---------- 5. ダークモード ---------- */
@@ -200,4 +209,6 @@
   --c-focus-outline: #ffd43d;
   --c-focus-ring: #000000;
   --c-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.35);
+  --c-backdrop: rgb(0 0 0 / 0.75);
+  --c-shadow-dialog: 0 24px 64px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
 }
