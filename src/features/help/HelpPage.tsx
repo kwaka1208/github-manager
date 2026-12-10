@@ -2,7 +2,9 @@ import type { ReactNode } from 'react';
 import { href, ROUTES } from '../../app/router';
 import { Page } from '../../components/layout/Page';
 import { Card } from '../../components/ui/Card';
+import { Button } from '../../components/ui/Button';
 import { Notice } from '../../components/ui/Notice';
+import { useShowWelcome } from '../welcome/WelcomeProvider';
 
 function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
@@ -22,10 +24,16 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 }
 
 export function HelpPage() {
+  const showWelcome = useShowWelcome();
   return (
     <Page
       title="使い方"
       description="GitHub のリポジトリの説明（Description）をまとめて書き換えたり、不要なリポジトリをまとめてアーカイブ・削除したりするためのツールです。"
+      actions={
+        <Button variant="secondary" onClick={showWelcome}>
+          はじめの案内と免責事項を表示
+        </Button>
+      }
     >
       <Card title="基本の流れ">
         <ol className="flex flex-col gap-5">

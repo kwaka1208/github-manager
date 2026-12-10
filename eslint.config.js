@@ -24,7 +24,16 @@ export default tseslint.config(
         {
           allowConstantExport: true,
           // Context の Provider と同じファイルに置くフック・関数
-          allowExportNames: ['useToast', 'useWorkspace', 'deleteSavedWorkspace', 'useSettings', 'useTheme', 'loadTheme', 'applyTheme'],
+          allowExportNames: [
+            'useToast',
+            'useWorkspace',
+            'deleteSavedWorkspace',
+            'useSettings',
+            'useTheme',
+            'loadTheme',
+            'applyTheme',
+            'useShowWelcome',
+          ],
         },
       ],
     },

@@ -192,7 +192,7 @@ export function DataPage() {
         }
         footer={
           <>
-            <Button variant="secondary" onClick={() => setPending(null)} autoFocus>
+            <Button variant="secondary" onClick={() => setPending(null)} data-autofocus>
               キャンセル
             </Button>
             <Button

@@ -26,7 +26,7 @@ export function ApplyConfirmDialog({ open, rows, onCancel, onConfirm }: ConfirmP
       title={`説明を ${rows.length} 件更新します`}
       footer={
         <>
-          <Button variant="secondary" onClick={onCancel} autoFocus>
+          <Button variant="secondary" onClick={onCancel} data-autofocus>
             キャンセル
           </Button>
           <Button onClick={onConfirm}>
@@ -70,7 +70,7 @@ export function ArchiveConfirmDialog({ open, rows, onCancel, onConfirm }: Confir
       title={`${rows.length} 件のリポジトリをアーカイブします`}
       footer={
         <>
-          <Button variant="secondary" onClick={onCancel} autoFocus>
+          <Button variant="secondary" onClick={onCancel} data-autofocus>
             キャンセル
           </Button>
           <Button onClick={onConfirm}>
@@ -102,7 +102,7 @@ export function DeleteConfirmDialog({ open, rows, onCancel, onConfirm }: Confirm
       title={`${rows.length} 件のリポジトリを完全に削除します`}
       footer={
         <>
-          <Button variant="secondary" onClick={close} autoFocus>
+          <Button variant="secondary" onClick={close} data-autofocus>
             キャンセル
           </Button>
           <Button
@@ -155,7 +155,7 @@ export function RefetchConfirmDialog({
       title="未反映の変更があります"
       footer={
         <>
-          <Button variant="secondary" onClick={onCancel} autoFocus>
+          <Button variant="secondary" onClick={onCancel} data-autofocus>
             キャンセル
           </Button>
           <Button onClick={onConfirm}>取得し直す</Button>

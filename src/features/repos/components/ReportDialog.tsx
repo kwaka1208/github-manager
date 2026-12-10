@@ -12,7 +12,7 @@ export function ReportDialog() {
       onClose={dismissReport}
       title={report?.title ?? ''}
       footer={
-        <Button onClick={dismissReport} autoFocus>
+        <Button onClick={dismissReport} data-autofocus>
           OK
         </Button>
       }

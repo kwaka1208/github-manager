@@ -11,6 +11,7 @@ import { WorkspaceProvider } from '../features/repos/WorkspaceProvider';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { SettingsProvider } from '../features/settings/SettingsProvider';
 import { ThemeProvider } from '../features/theme/ThemeProvider';
+import { WelcomeProvider } from '../features/welcome/WelcomeProvider';
 import { href, ROUTES, useLocation } from './router';
 
 function CurrentPage() {
@@ -44,10 +45,12 @@ export function App() {
       <ToastProvider>
         <SettingsProvider>
           <WorkspaceProvider>
-            <AppShell>
-              <CurrentPage />
-            </AppShell>
-            <ReportDialog />
+            <WelcomeProvider>
+              <AppShell>
+                <CurrentPage />
+              </AppShell>
+              <ReportDialog />
+            </WelcomeProvider>
           </WorkspaceProvider>
         </SettingsProvider>
       </ToastProvider>

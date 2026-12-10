@@ -77,6 +77,7 @@ v1 は Google スプレッドシートにバインドした Apps Script でし�
 | `src/features/settings/`  | トークン・取得対象の保存と画面                                                                                                  |
 | `src/features/theme/`     | カラーセットのトークン（`themes.css`）・一覧（`themes.ts`）・切替                                                               |
 | `src/features/data/`      | JSON バックアップ・CSV の変換と検証（`backup.ts`）、データ管理画面                                                              |
+| `src/features/welcome/`   | 初回起動時の案内（ツールの説明・免責事項）と「次回から表示しない」の保存                                                        |
 | `src/features/dashboard/` | 集計（`stats.ts`）と画面                                                                                                        |
 | `src/lib/github/`         | GitHub REST API クライアント（fetch ＋ zod による検証）                                                                         |
 | `src/lib/storage/`        | 名前空間、localStorage、IndexedDB（使えない場合は localStorage に切り替え）                                                     |
@@ -116,12 +117,13 @@ interface Workspace {
 
 ## 保存方式
 
-| データ                                   | 保存先                                                       | キー（名前空間付き）                       |
-| ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------ |
-| 作業データ（`Workspace`）                | IndexedDB（DB 名 = 名前空間、ストア `kv`、キー `workspace`） | `github-manager@/<公開パス>/`              |
-| 設定（取得対象、最後に確認したユーザー） | localStorage                                                 | `github-manager@/<公開パス>/:settings`     |
-| カラーセット                             | localStorage                                                 | `github-manager@/<公開パス>/:theme`        |
-| トークン                                 | sessionStorage（既定）／localStorage（記憶する）             | `github-manager@/<公開パス>/:github-token` |
+| データ                                   | 保存先                                                       | キー（名前空間付き）                            |
+| ---------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------- |
+| 作業データ（`Workspace`）                | IndexedDB（DB 名 = 名前空間、ストア `kv`、キー `workspace`） | `github-manager@/<公開パス>/`                   |
+| 設定（取得対象、最後に確認したユーザー） | localStorage                                                 | `github-manager@/<公開パス>/:settings`          |
+| カラーセット                             | localStorage                                                 | `github-manager@/<公開パス>/:theme`             |
+| はじめの案内を表示しない設定             | localStorage                                                 | `github-manager@/<公開パス>/:welcome-dismissed` |
+| トークン                                 | sessionStorage（既定）／localStorage（記憶する）             | `github-manager@/<公開パス>/:github-token`      |
 
 - 名前空間は実行時に `new URL(import.meta.env.BASE_URL, location.href).pathname` から求めます（`src/lib/storage/namespace.ts`）。リポジトリ名が違えば自動で別の領域になります。
 - 一覧は件数が増えると localStorage の容量（5MB 前後）を超えるおそれがあるため、IndexedDB に保存します。IndexedDB が使えない環境では localStorage に切り替えます。

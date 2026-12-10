@@ -16,7 +16,7 @@ interface DialogProps {
 }
 
 /**
- * ネイティブの <dialog>（showModal）を使ったモーダル。
+ * ネイティブの <dialog>（showModal）を使ったモーダル。開いたときは data-autofocus を付けた要素にフォーカスする。
  * フォーカスの閉じ込め・Esc で閉じる・背面の inert 化をブラウザに任せられる。
  */
 export function Dialog({ open, onClose, title, children, footer, tone = 'default', size = 'md', dismissible = true }: DialogProps) {
@@ -27,7 +27,11 @@ export function Dialog({ open, onClose, title, children, footer, tone = 'default
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (open && !el.open) el.showModal();
+    if (open && !el.open) {
+      el.showModal();
+      // React の autoFocus は showModal より先に走るため効かない。data-autofocus の要素に明示的にフォーカスする
+      el.querySelector<HTMLElement>('[data-autofocus]')?.focus();
+    }
     if (!open && el.open) el.close();
   }, [open]);
 
