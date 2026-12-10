@@ -11,7 +11,7 @@ const tones: Record<Tone, { box: string; icon: IconName; label: string; iconClas
   danger: { box: 'bg-danger-subtle border-danger', icon: 'error', label: 'エラー', iconClass: 'text-danger-fg' },
 };
 
-/** DADS の「お知らせバナー」：色だけに頼らず、アイコンと見出しで種類を示す */
+/** DADS の「お知らせバナー」：色だけに頼らず、アイコンと見出しで種類を示す。枠線は四辺同じ太さ */
 export function Notice({
   tone = 'info',
   title,
@@ -27,7 +27,7 @@ export function Notice({
 }) {
   const t = tones[tone];
   return (
-    <div role={role} className={cx('flex gap-3 rounded-xl border-l-4 px-4 py-3 text-fg', t.box, className)}>
+    <div role={role} className={cx('flex gap-3 rounded-xl border px-4 py-3 text-fg', t.box, className)}>
       <Icon name={t.icon} className={cx('mt-0.5 size-6', t.iconClass)} />
       <div className="min-w-0 flex-1">
         <span className="visually-hidden">{t.label}：</span>

@@ -55,7 +55,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             className={cx(
-              'pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-xl border-l-4 bg-surface px-4 py-3 text-fg shadow-card',
+              'pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-xl border bg-surface px-4 py-3 text-fg shadow-card',
               toneClass[t.tone],
             )}
             role={t.tone === 'danger' ? 'alert' : 'status'}

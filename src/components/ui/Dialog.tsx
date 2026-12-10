@@ -47,15 +47,15 @@ export function Dialog({ open, onClose, title, children, footer, tone = 'default
         if (dismissible && e.target === e.currentTarget) onClose();
       }}
       className={cx(
-        // 背面（::backdrop）は index.css で暗くする。枠線・強い影・上端の色帯で画面から浮かせる
-        'm-auto w-[calc(100%-2rem)] overflow-hidden rounded-2xl border border-t-8 border-line-strong bg-surface p-0 text-fg shadow-dialog',
+        // 背面（::backdrop）は index.css で暗くする。四辺の枠線と強い影で画面から浮かせる
+        'm-auto w-[calc(100%-2rem)] overflow-hidden rounded-2xl bg-surface p-0 text-fg shadow-dialog',
         'max-h-[calc(100dvh-2rem)]',
         size === 'lg' ? 'max-w-3xl' : 'max-w-xl',
-        tone === 'danger' ? 'border-t-danger' : 'border-t-primary',
+        tone === 'danger' ? 'border-2 border-danger' : 'border border-line-strong',
       )}
     >
       {open && (
-        <div className="flex max-h-[calc(100dvh-2rem-10px)] flex-col">
+        <div className="flex max-h-[calc(100dvh-2rem-4px)] flex-col">
           <header className="flex items-start gap-3 border-b border-line bg-surface-muted px-6 py-4">
             {tone === 'danger' && <Icon name="warning" className="mt-1 size-6 text-danger-fg" />}
             <h2 id={titleId} className="flex-1 text-xl font-bold">

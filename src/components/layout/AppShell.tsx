@@ -90,7 +90,7 @@ function BusyBar() {
     <div
       role="status"
       aria-live="polite"
-      className={cx('sticky top-16 z-20', busy ? 'border-b border-primary bg-primary-subtle' : 'visually-hidden')}
+      className={cx('sticky top-16 z-20', busy ? 'border-b border-line bg-primary-subtle' : 'visually-hidden')}
     >
       {busy && (
         <div className="flex flex-wrap items-center gap-3 px-4 py-2 text-sm sm:px-6">
@@ -143,9 +143,7 @@ function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () => void }
                     aria-current={current ? 'page' : undefined}
                     className={cx(
                       'relative flex min-h-12 items-center gap-3 rounded-lg px-3 font-bold no-underline',
-                      current
-                        ? 'bg-primary-subtle text-primary before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-primary'
-                        : 'text-fg hover:bg-surface-muted hover:underline',
+                      current ? 'bg-primary-subtle text-primary' : 'text-fg hover:bg-surface-muted hover:underline',
                     )}
                   >
                     <Icon name={item.icon} />
